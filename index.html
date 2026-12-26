@@ -39,8 +39,13 @@
 <!-- HERO: title art and the launch button -->
 <header>
   <img src="title.jpg" alt="The Last Elf">
-  <a id="launch" href="#">Play game</a>
-  <div class="backup">Not working? <a id="backup" href="#">Try link 2</a></div>
+  <button id="launch" type="button">Launch game</button>
+  <!-- POPUP: the two links shown after Launch game is clicked -->
+  <dialog id="choose" aria-label="Choose a link">
+    <a id="main" href="#">Play game: Link 1</a>
+    <a id="backup" href="#">Not working? Link 2</a>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
   <p>Evil elves have broken in. You are Santa’s last bodyguard.</p>
 </header>
 
@@ -68,7 +73,8 @@
 
 <script src="config.js"></script>
 <script>
-  document.getElementById('launch').href = SITE.gameUrl;
+  document.getElementById('main').href = SITE.gameUrl;
+  document.getElementById('launch').onclick = () => document.getElementById('choose').showModal();
   document.getElementById('backup').href = SITE.backupUrl;
   document.getElementById('studio').textContent = SITE.studio;
   document.getElementById('music').textContent = SITE.music;

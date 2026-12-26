@@ -1,44 +1,71 @@
 /* EDIT colours here */
-:root{color-scheme:dark;--night:#071126;--ice:#eaf4ff;--mist:#9db4d6;--aurora:#4fe3b0;--ember:#ffb545}
+:root{color-scheme:dark;--night:#050c1d;--ice:#eef6ff;--mist:#93a9c9;--ember:#f4c77b;--line:#ffffff1c}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--night);color:var(--ice);font:17px/1.55 Barlow,system-ui,sans-serif;text-align:center}
-header{position:relative;padding-bottom:24px}
-header img{display:block;width:100%;max-height:82vh;object-fit:cover;-webkit-mask:linear-gradient(#000 75%,transparent);mask:linear-gradient(#000 75%,transparent)}
-header p{color:var(--mist);padding:0 20px}
-#launch{position:relative;display:inline-block;margin:-56px 16px 18px;padding:22px 64px;font:700 clamp(22px,3vw,32px) Cinzel,serif;color:#241200;background:linear-gradient(#ffd98a,var(--ember));text-decoration:none;border-radius:4px;animation:glow 2.4s ease-in-out infinite}
-#launch:hover{filter:brightness(1.12)}
-#launch:focus-visible{outline:3px solid var(--ice);outline-offset:4px}
-main{max-width:860px;margin:auto;padding:0 20px}
-section{padding-top:64px}
-h2{font:700 26px Cinzel,serif;margin-bottom:24px}
-.need{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;color:var(--mist)}
-.need b,figcaption b{display:block;color:var(--ice)}
-.need li{border-top:2px solid var(--aurora);padding-top:12px}
-.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;color:var(--mist)}
-svg{width:100%;max-width:320px;fill:none;stroke:var(--ice);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+body{background:var(--night);color:var(--ice);font:16px/1.6 Barlow,system-ui,sans-serif;text-align:center}
+h2{font:700 13px Cinzel,serif;letter-spacing:.32em;text-transform:uppercase;color:var(--ember);margin-bottom:20px}
+b{font-weight:600;color:var(--ice)}
+
+/* top controls bar */
+#controls{padding:14px 20px 12px;border-bottom:1px solid var(--line)}
+#controls h2{margin-bottom:4px}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:0 64px}
+figure{display:flex;align-items:center;gap:18px;text-align:left;color:var(--mist)}
+figcaption b{display:block;font-size:18px}
+svg{width:132px;fill:none;stroke:var(--ice);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .aim,.bomb{stroke:var(--ember)}
+.keys{color:var(--mist);font-size:13px}
+kbd{display:inline-block;min-width:22px;margin:0 2px;padding:0 5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;color:var(--ice);font:inherit}
+
+/* cinematic hero */
+header{position:relative;isolation:isolate;min-height:max(480px,calc(100vh - 190px));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 16px 22px}
+header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;z-index:-2}
+header::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 55%,#050c1db3 80%,var(--night))}
+header p{color:var(--mist);letter-spacing:.04em}
+
+/* Play button */
+#launch{position:relative;overflow:hidden;min-width:min(400px,100%);padding:22px 56px;font:700 30px Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:#0a1630;background:linear-gradient(#fff,#bcd6f5);clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,22px 100%,0 50%);transition:background .2s,letter-spacing .2s}
+#launch::after{content:"";position:absolute;top:0;bottom:0;width:70px;left:-100px;transform:skewX(-20deg);background:#fff;opacity:.8;animation:sheen 4s infinite}
+#launch:hover,#launch:focus-visible{background:var(--ember);letter-spacing:.26em;outline:0}
+#launch:focus-visible{text-decoration:underline}
+.backup{margin:10px 0;font-size:14px;color:var(--mist)}
+.backup a{color:var(--ice);text-underline-offset:4px}
+
+main{max-width:980px;margin:auto;padding:0 24px}
+section:not(#controls){padding-top:56px}
+.need{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-block:1px solid var(--line);color:var(--mist);font-size:14px}
+.need li{padding:22px 18px}
+.need b{display:block;font-size:17px;margin-bottom:4px}
+.note{margin-top:40px;color:var(--mist)}
+footer{max-width:720px;margin:48px auto 0;padding:24px 20px 40px;border-top:1px solid var(--line);font-size:12px;color:var(--mist)}
+
 .face{animation:turn 4s ease-in-out infinite}
 .aim{animation:aim 4s ease-in-out infinite}
 .open{animation:open 3s infinite}
 .shut{animation:shut 3s infinite}
 .bomb{opacity:0;animation:throw 3s ease-out infinite}
-.keys{margin-top:18px;color:var(--mist);font-size:15px}
-kbd{display:inline-block;min-width:26px;margin:0 2px;padding:0 6px;border:1px solid var(--mist);border-radius:4px;color:var(--ice);font:inherit}
-.note{margin-top:56px;color:var(--aurora)}
-footer{margin:48px auto 0;max-width:720px;padding:24px 20px 40px;font-size:13px;color:var(--mist);border-top:1px solid #1c2d52}
-@keyframes glow{50%{box-shadow:0 0 44px #ffb545aa}}
+@keyframes sheen{0%,70%{left:-100px}100%{left:120%}}
 @keyframes turn{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
 @keyframes aim{25%{transform:translateX(-70px)}75%{transform:translateX(70px)}}
 @keyframes open{0%,44%,90%,100%{opacity:1}45%,89%{opacity:0}}
 @keyframes shut{0%,44%,90%,100%{opacity:0}45%,89%{opacity:1}}
-@keyframes throw{0%,45%{opacity:0;transform:translate(-50px,30px)}50%{opacity:1}80%{opacity:1;transform:translate(30px,-35px)}90%,100%{opacity:0;transform:translate(35px,-20px)}}
+@keyframes throw{0%,45%{opacity:0;transform:translate(-50px,30px)}50%,80%{opacity:1}80%{transform:translate(30px,-35px)}90%,100%{opacity:0}}
+
+/* narrow or upright screens: show the whole title art */
+@media (max-aspect-ratio:1/1){
+  header{min-height:0;padding-top:0}
+  header img{position:static;height:auto;margin:0 -16px 12px;width:calc(100% + 32px);max-width:none}
+  header::after{display:none}
+  #launch{font-size:24px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.open{opacity:.25}}
-/* controls at the top, compact so the Play button stays in view */
-#controls{max-width:860px;margin:auto;padding:20px 20px 16px}
-#controls h2{margin-bottom:8px}
-#controls svg{max-width:190px}
-#controls .keys{margin-top:8px}
-header img{max-height:46vh}
-#launch{font-size:clamp(28px,5vw,44px);padding:26px 84px}
-.backup{color:var(--mist);margin-bottom:14px}
-.backup a{color:var(--aurora)}
+
+/* link popup */
+#launch{border:0;cursor:pointer}
+dialog{margin:auto;width:min(440px,92vw);padding:32px 24px 20px;background:var(--night);color:var(--ice);border:1px solid #ffffff40;text-align:center}
+dialog::backdrop{background:#020712cc}
+dialog a{display:block;text-decoration:none;font-family:Cinzel,serif;font-weight:700}
+#main{padding:22px 12px;font-size:24px;color:#0a1630;background:var(--ember)}
+#backup{margin-top:14px;padding:13px 12px;font-size:16px;color:var(--ice);border:1px solid #ffffff55}
+#main:hover{filter:brightness(1.1)}
+#backup:hover{background:#ffffff14}
+dialog form button{margin-top:16px;background:none;border:0;color:var(--mist);font:inherit;font-size:14px;cursor:pointer}
