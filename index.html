@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Elf | Launcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CONTROLS: shown first -->
+  <!-- CONTROLS -->
+  <section id="controls">
+    <h2>How to control</h2>
+    <div class="controls">
+      <figure>
+        <svg viewBox="0 0 240 160" role="img" aria-label="Turning your head moves the crosshair">
+          <g class="aim"><circle cx="120" cy="24" r="12"/><path d="M120 6v12M120 30v12M102 24h12M126 24h12"/></g>
+          <path d="M72 158q4-36 32-40h32q28 4 32 40"/>
+          <ellipse cx="120" cy="84" rx="27" ry="32"/>
+          <g class="face"><circle cx="110" cy="77" r="2"/><circle cx="130" cy="77" r="2"/><path d="M120 80l5 13h-7M111 102h18"/></g>
+        </svg>
+        <figcaption><b>Turn your head to aim</b>The gun fires where you look.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 240 160" role="img" aria-label="Open your hand, then close it into a fist to throw a bomb">
+          <g class="open"><path d="M98 148l-3-42-22-27q-3-10 8-8l17 17-3-55q6-11 13 0l5 40 2-52q7-11 14 0v52l9-45q9-9 13 2l-8 50 13-26q11-5 11 7l-15 49-7 38"/></g>
+          <g class="shut"><path d="M98 148l-7-38q-9-24 5-36 4-15 18-9 9-11 20-1 13-7 19 6 17-1 15 19l-5 29-14 30M106 67v24M126 64v27M145 70v23M92 100q22-9 42 5"/></g>
+          <g class="bomb"><circle cx="190" cy="58" r="11"/><path d="M196 49q4-10 13-8"/></g>
+        </svg>
+        <figcaption><b>Make a fist to throw a bomb</b>Open your hand again before the next throw.</figcaption>
+      </figure>
+    </div>
+    <p class="keys">At the base, move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys. <kbd>C</kbd> re-centres your aim. <kbd>P</kbd> pauses.</p>
+    <p class="keys">No camera on your device? Aim with the arrow keys and throw with <kbd>Space</kbd>.</p>
+  </section>
+
+<!-- HERO: title art and the launch button -->
+<header>
+  <img src="title.jpg" alt="The Last Elf">
+  <a id="launch" href="#">Play game</a>
+  <div class="backup">Not working? <a id="backup" href="#">Try link 2</a></div>
+  <p>Evil elves have broken in. You are Santa’s last bodyguard.</p>
+</header>
+
+<main>
+  <!-- REQUIREMENTS -->
+  <section>
+    <h2>Before you play</h2>
+    <ul class="need">
+      <li><b>Wear headphones</b>Required for the full experience.</li>
+      <li><b>Turn on your camera</b>Click Allow when the game asks. It is your controller.</li>
+      <li><b>Light your face</b>Sit facing the screen, with your head and hand in view.</li>
+      <li><b>Stay online</b>The first load downloads motion tracking and takes longer.</li>
+    </ul>
+  </section>
+
+  <!-- JAM NOTE -->
+  <p class="note">We made the game easy for the game jam, so judges and players can test all of it comfortably.</p>
+</main>
+
+<footer>
+  <p id="studio"></p>
+  <p><span id="music"></span> This is a non-commercial project made purely for a game jam.</p>
+  <p>Models (modified): Santa by ktosnapewno13242, Elf Mage by micaelsampaio and Demon by Christopher. campos, CC BY 4.0. Also Kenney Holiday Kit and UI Audio, and soresa-assets.</p>
+</footer>
+
+<script src="config.js"></script>
+<script>
+  document.getElementById('launch').href = SITE.gameUrl;
+  document.getElementById('backup').href = SITE.backupUrl;
+  document.getElementById('studio').textContent = SITE.studio;
+  document.getElementById('music').textContent = SITE.music;
+</script>
+</body>
+</html>

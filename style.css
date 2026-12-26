@@ -1,0 +1,44 @@
+/* EDIT colours here */
+:root{color-scheme:dark;--night:#071126;--ice:#eaf4ff;--mist:#9db4d6;--aurora:#4fe3b0;--ember:#ffb545}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--night);color:var(--ice);font:17px/1.55 Barlow,system-ui,sans-serif;text-align:center}
+header{position:relative;padding-bottom:24px}
+header img{display:block;width:100%;max-height:82vh;object-fit:cover;-webkit-mask:linear-gradient(#000 75%,transparent);mask:linear-gradient(#000 75%,transparent)}
+header p{color:var(--mist);padding:0 20px}
+#launch{position:relative;display:inline-block;margin:-56px 16px 18px;padding:22px 64px;font:700 clamp(22px,3vw,32px) Cinzel,serif;color:#241200;background:linear-gradient(#ffd98a,var(--ember));text-decoration:none;border-radius:4px;animation:glow 2.4s ease-in-out infinite}
+#launch:hover{filter:brightness(1.12)}
+#launch:focus-visible{outline:3px solid var(--ice);outline-offset:4px}
+main{max-width:860px;margin:auto;padding:0 20px}
+section{padding-top:64px}
+h2{font:700 26px Cinzel,serif;margin-bottom:24px}
+.need{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;color:var(--mist)}
+.need b,figcaption b{display:block;color:var(--ice)}
+.need li{border-top:2px solid var(--aurora);padding-top:12px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;color:var(--mist)}
+svg{width:100%;max-width:320px;fill:none;stroke:var(--ice);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.aim,.bomb{stroke:var(--ember)}
+.face{animation:turn 4s ease-in-out infinite}
+.aim{animation:aim 4s ease-in-out infinite}
+.open{animation:open 3s infinite}
+.shut{animation:shut 3s infinite}
+.bomb{opacity:0;animation:throw 3s ease-out infinite}
+.keys{margin-top:18px;color:var(--mist);font-size:15px}
+kbd{display:inline-block;min-width:26px;margin:0 2px;padding:0 6px;border:1px solid var(--mist);border-radius:4px;color:var(--ice);font:inherit}
+.note{margin-top:56px;color:var(--aurora)}
+footer{margin:48px auto 0;max-width:720px;padding:24px 20px 40px;font-size:13px;color:var(--mist);border-top:1px solid #1c2d52}
+@keyframes glow{50%{box-shadow:0 0 44px #ffb545aa}}
+@keyframes turn{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+@keyframes aim{25%{transform:translateX(-70px)}75%{transform:translateX(70px)}}
+@keyframes open{0%,44%,90%,100%{opacity:1}45%,89%{opacity:0}}
+@keyframes shut{0%,44%,90%,100%{opacity:0}45%,89%{opacity:1}}
+@keyframes throw{0%,45%{opacity:0;transform:translate(-50px,30px)}50%{opacity:1}80%{opacity:1;transform:translate(30px,-35px)}90%,100%{opacity:0;transform:translate(35px,-20px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.open{opacity:.25}}
+/* controls at the top, compact so the Play button stays in view */
+#controls{max-width:860px;margin:auto;padding:20px 20px 16px}
+#controls h2{margin-bottom:8px}
+#controls svg{max-width:190px}
+#controls .keys{margin-top:8px}
+header img{max-height:46vh}
+#launch{font-size:clamp(28px,5vw,44px);padding:26px 84px}
+.backup{color:var(--mist);margin-bottom:14px}
+.backup a{color:var(--aurora)}
